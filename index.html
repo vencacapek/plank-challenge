@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>30 Day Plank Challenge 💪</title>
+    <meta name="description" content="30denní výzva na plank – sleduj svůj pokrok, odškrtávej splněné dny a posuň se na novou úroveň." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Background decoration -->
+    <div class="bg-orb bg-orb--1"></div>
+    <div class="bg-orb bg-orb--2"></div>
+    <div class="bg-orb bg-orb--3"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header__icon">💪</div>
+      <h1 class="header__title">30 Day Plank Challenge</h1>
+      <p class="header__subtitle">Posuň svá tělesná a mentální limity – jeden plank denně</p>
+
+      <!-- Progress bar -->
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-label" id="progressLabel">0 / 30 dní</span>
+      </div>
+    </header>
+
+    <!-- Main grid -->
+    <main class="main">
+      <div class="days-grid" id="daysGrid"></div>
+    </main>
+
+    <!-- Timer Modal -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal__close" id="modalClose" aria-label="Zavřít">✕</button>
+
+        <div class="modal__day-badge" id="modalDayBadge">Den 1</div>
+        <h2 class="modal__title" id="modalTitle">Plank</h2>
+        <p class="modal__target" id="modalTarget">Cíl: 00:20</p>
+
+        <!-- Timer display -->
+        <div class="timer" id="timerDisplay">
+          <span class="timer__min" id="timerMin">00</span>
+          <span class="timer__sep">:</span>
+          <span class="timer__sec" id="timerSec">00</span>
+        </div>
+
+        <!-- Timer ring -->
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 120 120" id="timerRingSvg">
+            <circle class="timer-ring__track" cx="60" cy="60" r="54" />
+            <circle class="timer-ring__fill" cx="60" cy="60" r="54" id="timerRingFill" />
+          </svg>
+        </div>
+
+        <!-- Controls -->
+        <div class="modal__controls">
+          <button class="btn btn--start" id="btnStart">▶ Start</button>
+          <button class="btn btn--pause" id="btnPause" disabled>⏸ Pauza</button>
+          <button class="btn btn--reset" id="btnReset">↺ Reset</button>
+        </div>
+
+        <!-- Complete button -->
+        <button class="btn btn--complete" id="btnComplete" disabled>
+          ✅ Označit jako splněno
+        </button>
+      </div>
+    </div>
+
+    <!-- Confetti canvas -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <script src="app.js"></script>
+  </body>
+</html>
